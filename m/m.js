@@ -171,16 +171,34 @@
     return h('li', null, el);
   }
 
+  const TITLE_WORD_LIMIT = 11;
+  const TITLE_CHARACTER_LIMIT = 72;
+
+  function previewTitle(name) {
+    const words = name.split(/\s+/);
+    const preview = words.slice(0, TITLE_WORD_LIMIT).join(' ');
+    if (preview.length > TITLE_CHARACTER_LIMIT) {
+      const boundary = preview.lastIndexOf(' ', TITLE_CHARACTER_LIMIT);
+      if (boundary === -1) return 'Your mart';
+      return `${preview.slice(0, boundary)}…`;
+    }
+    return words.length > TITLE_WORD_LIMIT ? `${preview}…` : name;
+  }
+
   function render(mart) {
-    document.title = `${mart.name} | Eura`;
+    const name = mart.name.trim() || 'Your mart';
+    const title = previewTitle(name);
+    document.title = `${title} | Eura`;
     const items = Array.isArray(mart.items) ? mart.items : [];
     const lines = Array.isArray(mart.lines) ? mart.lines : [];
 
-
-    const body = [
-      h('div', { class: 'mart-intro' },
-        h('h1', { class: 'title' }, mart.name))
-    ];
+    const intro = h('div', { class: 'mart-intro' }, h('h1', { class: 'title' }, title));
+    if (title !== name) {
+      intro.append(h('details', { class: 'mart-request' },
+        h('summary', null, 'Full request'),
+        h('p', null, name)));
+    }
+    const body = [intro];
 
     // One section per line when the mart holds several (each keeps its own budget).
     if (lines.length > 1) {
