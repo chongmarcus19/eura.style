@@ -191,12 +191,15 @@
     document.title = `${title} | Eura`;
     const items = Array.isArray(mart.items) ? mart.items : [];
     const lines = Array.isArray(mart.lines) ? mart.lines : [];
+    // The stored name is capped at 200 characters; the line labels keep the customer's full words.
+    const labels = lines.map(line => (line && typeof line.label === 'string' ? line.label.trim() : '')).filter(Boolean);
+    const request = labels.join(' + ') || name;
 
     const intro = h('div', { class: 'mart-intro' }, h('h1', { class: 'title' }, title));
-    if (title !== name) {
+    if (title !== request) {
       intro.append(h('details', { class: 'mart-request' },
         h('summary', null, 'Full request'),
-        h('p', null, name)));
+        h('p', null, request)));
     }
     const body = [intro];
 
