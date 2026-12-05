@@ -134,7 +134,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Syne,sans-serif;font-weight:700;letter-
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js [data-reveal]{opacity:1;transform:none}}
 .noscript{font-size:14px;margin-top:12px}
-.make-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-size:14px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}.make-link span{color:var(--green)}.make-link:hover{text-decoration-color:var(--green)}
+.make-link{display:none;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-size:14px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}.make-link[data-show-make-mart="true"]{display:inline-flex}.make-link span{color:var(--green)}.make-link:hover{text-decoration-color:var(--green)}
 </style>
 </head>
 <body>
@@ -161,7 +161,8 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Syne,sans-serif;font-weight:700;letter-
   <div class="hero-actions"><div class="hero-signup">
    <form class="access-form" id="hero-form" data-waitlist data-placement="hero" aria-label="Join waitlist" aria-describedby="hero-status"><input type="email" name="email" required autocomplete="email" inputmode="email" aria-label="Email address" placeholder="Email address" maxlength="254"><button class="button" type="submit">Join waitlist</button></form>
    <p class="access-status" id="hero-status" role="status" aria-live="polite"></p>
-   <a class="make-link" href="./make/" data-make-open="hero">Or try making a mart <span aria-hidden="true">→</span></a>
+   <!-- Set data-show-make-mart to true to restore this homepage link. -->
+   <a class="make-link" href="./make/" data-make-open="hero" data-show-make-mart="false">Or try making a mart <span aria-hidden="true">→</span></a>
   </div></div>
  </div>
 </section>
