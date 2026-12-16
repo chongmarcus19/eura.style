@@ -37,7 +37,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 @keyframes voicebar{from{transform:scaleY(.35);opacity:.55}to{transform:scaleY(1);opacity:1}}
 @keyframes staticshift{0%{background-position:0 0}25%{background-position:9px -13px}50%{background-position:-7px 8px}75%{background-position:13px 4px}100%{background-position:-4px -9px}}
-.eura-grid-field{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,rgba(23,22,18,.34) 0 1.6px,transparent 2px);background-size:112px 112px;background-position:0 0}
+.eura-grid-field{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,rgba(23,22,18,.48) 0 2px,transparent 2.4px);background-size:112px 112px;background-position:0 0}
 .memory-fade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,rgba(243,239,230,.98) 0%,rgba(243,239,230,.93) 36%,rgba(243,239,230,.58) 62%,rgba(243,239,230,0) 82%)}
 .crt-pointer-field{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:0;display:none;transition:opacity .12s linear}
 .crt-pointer-noise{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.52) 0 1px,rgba(0,0,0,.62) 1px 3px),repeating-linear-gradient(90deg,transparent 0 4px,color-mix(in srgb,var(--ph,#44DD66) 48%,transparent) 4px 5px),linear-gradient(90deg,transparent 0 44%,color-mix(in srgb,var(--ph,#44DD66) 34%,transparent) 48% 52%,transparent 56%);-webkit-mask-image:radial-gradient(circle 112px at var(--crt-x,50%) var(--crt-y,50%),#000 0%,rgba(0,0,0,.92) 42%,transparent 100%);mask-image:radial-gradient(circle 112px at var(--crt-x,50%) var(--crt-y,50%),#000 0%,rgba(0,0,0,.92) 42%,transparent 100%);mix-blend-mode:screen;animation:staticshift .08s steps(2) infinite}
@@ -55,8 +55,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
   [data-rv] [data-head]{order:1;justify-items:center}
   [data-rv] [data-desc]{order:2}
   [data-phone]{order:3;justify-self:center!important;margin-top:4px}
-  [data-copy="2"]{justify-content:center;text-align:center}
-  [data-copy="2"] h2{max-width:min(15ch,100%)!important}
   .memory-card{width:100%!important;max-width:720px;margin-inline:auto;padding-inline:clamp(4px,1.5vw,10px)}
   .access-inner{justify-items:center;text-align:center}
   .access-form{width:min(100%,560px);margin-inline:auto}
@@ -80,13 +78,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
 </helmet>
 <div ref="{{ rootRef }}" style="font-family:'IBM Plex Sans',sans-serif;background:#F3EFE6;color:#171612;overflow-x:clip;position:relative" data-screen-label="Proto 16">
 
-<audio ref="{{ audioRef }}" src="./eura-gorpcore-opinion.mp3" preload="auto" muted="{{ muted }}" onTimeUpdate="{{ onTimeUpdate }}" onEnded="{{ onEnded }}" onError="{{ onAudioError }}"></audio>
 
 <!-- Nothing-inspired single-scale technical dot grid. -->
 <div class="eura-grid-field" aria-hidden="true"></div>
 
-<!-- THE SET. the TV carries two beats, then breaks into pixels. -->
-<section class="hero-sequence" ref="{{ pinRef }}" style="position:relative;z-index:1;height:500svh">
+<!-- THE SET. the TV carries the opening, then breaks into pixels. -->
+<section class="hero-sequence" ref="{{ pinRef }}" style="position:relative;z-index:1;height:400svh">
   <div style="position:sticky;top:0;height:100svh;overflow:hidden;background:rgba(243,239,230,.18)">
 
     <!-- the TV -->
@@ -102,24 +99,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-family:Outfit,sans-serif;font-weight:900;font-size:clamp(36px,16cqw,96px);letter-spacing:-.02em;line-height:.9;color:#E0E0D8;text-shadow:0 2px 24px rgba(0,0,0,.55)">EURA</div>
         </div>
 
-        <!-- CH 2 · Eura speaks. Real Hume audio, with timed captions. -->
-        <div style="position:absolute;inset:0;opacity:{{ c2O }};transition:opacity .35s;background:#0A0A0A;pointer-events:{{ c2PE }}">
-          <div style="position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px rgba(0,0,0,.55)"></div>
-          <div aria-live="polite" style="position:absolute;inset:10% 9% 13%;display:grid;grid-template-rows:auto 1fr auto;gap:12px;font-family:VT323,monospace;color:var(--ph,#44DD66);opacity:{{ transcriptO }};transition:opacity .3s;pointer-events:none">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:clamp(12px,2vw,17px);letter-spacing:.14em;color:var(--ph2,#DDAA33)"><span>{{ speakerLabel }}</span><span>{{ soundState }}</span></div>
-            <div style="display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(24px,4.4vw,42px);line-height:.98;max-width:22ch;margin:auto;text-wrap:balance;text-shadow:0 0 14px color-mix(in srgb,var(--ph,#44DD66) 45%,transparent)">{{ transcript }}</div>
-            <div style="display:flex;align-items:flex-end;gap:4px;height:28px;justify-content:center;opacity:{{ barsO }}">
-              <span style="display:block;width:4px;height:38%;background:var(--ph,#44DD66);animation:voicebar .7s ease-in-out infinite alternate"></span>
-              <span style="display:block;width:4px;height:80%;background:var(--ph,#44DD66);animation:voicebar .48s ease-in-out .12s infinite alternate"></span>
-              <span style="display:block;width:4px;height:55%;background:var(--ph,#44DD66);animation:voicebar .62s ease-in-out .05s infinite alternate"></span>
-              <span style="display:block;width:4px;height:95%;background:var(--ph,#44DD66);animation:voicebar .52s ease-in-out .18s infinite alternate"></span>
-              <span style="display:block;width:4px;height:45%;background:var(--ph,#44DD66);animation:voicebar .74s ease-in-out .08s infinite alternate"></span>
-            </div>
-          </div>
-          <div style="position:absolute;left:0;right:0;bottom:0;padding:14px;display:flex;justify-content:center;opacity:{{ againO }};pointer-events:{{ againPE }};transition:opacity .3s">
-            <button onClick="{{ playAgain }}" style="font-family:VT323,monospace;font-size:20px;color:var(--ph2,#DDAA33);background:rgba(0,0,0,.6);border:1px solid var(--ph2,#DDAA33);padding:6px 14px;cursor:pointer;min-height:40px" style-hover="background:var(--ph2,#DDAA33);color:#000">Play again</button>
-          </div>
-        </div>
         <div style="position:absolute;inset:0;pointer-events:none;opacity:var(--retro,1);background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.14) 2px,rgba(0,0,0,.14) 4px)"></div>
         <div style="position:absolute;inset:0;pointer-events:none;opacity:var(--retro,1);background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.65) 100%)"></div>
         <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.09),transparent 38%,transparent 62%,rgba(255,255,255,.04))"></div>
@@ -130,14 +109,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 4px 0;gap:12px">
         <button onClick="{{ power }}" aria-label="Power" style="width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8A8378,#3A342C);border:2px solid #241C15;box-shadow:0 2px 4px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2);cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center"><span style="width:10px;height:10px;border-radius:50%;background:{{ powerBg }};box-shadow:{{ powerGlow }};transition:background .3s"></span></button>
-        <button onClick="{{ toggleMute }}" aria-label="{{ muteLabel }}" title="{{ muteLabel }}" style="width:42px;height:42px;color:{{ muteColor }};background:#211C17;border:1px solid #756B5E;border-radius:4px;padding:8px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);display:{{ muteDisplay }};align-items:center;justify-content:center" style-hover="border-color:var(--ph2,#DDAA33);color:var(--ph2,#DDAA33)">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 9v6h4l5 4V5L8 9H4"></path>
-            <path d="M16 9.5c1.4 1.4 1.4 3.6 0 5" style="opacity:{{ soundWaveO }}"></path>
-            <path d="M18.5 7c2.8 2.8 2.8 7.2 0 10" style="opacity:{{ soundWaveO }}"></path>
-            <path d="M16.5 9l5 6m0-6l-5 6" style="opacity:{{ muteSlashO }}"></path>
-          </svg>
-        </button>
         <div style="flex:1"></div>
         <div style="display:flex;align-items:center;gap:10px">
           <span style="font-family:VT323,monospace;font-size:18px;color:#C9C2B4">CH {{ ch }}</span>
@@ -155,16 +126,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
       <!-- 1 · the moment. text up top, the set below. -->
       <div data-copy="1" style="position:absolute;bottom:var(--hero-copy-bottom,clamp(20px,4vh,44px));left:clamp(16px,4vw,40px);right:clamp(16px,4vw,40px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(8px,1.6vh,18px)">
         <h1 style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(30px,min(5.4vw,7.2svh),84px);line-height:.95;max-width:16ch;text-wrap:balance">Something's off <span style="color:#1E563C">Eura tells you why</span></h1>
-        <p style="font-size:clamp(13px,min(1.05vw,2.2svh),16px);line-height:1.5;max-width:56ch;text-wrap:pretty;color:rgba(23,22,18,.82)">A voice stylist who actually knows fashion: what to wear for tonight and the eight things she'd buy you next</p>
+        <p style="font-size:clamp(13px,min(1.05vw,2.2svh),16px);line-height:1.5;max-width:56ch;text-wrap:pretty;color:rgba(23,22,18,.82)">An AI stylist that tells you what's working, what isn't, and what to change</p>
         <a class="ui-label" href="#access" onClick="{{ goAccess }}" style="pointer-events:auto;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;background:#171612;color:#F3EFE6;padding:0 30px;min-height:50px;display:inline-flex;align-items:center;white-space:nowrap;margin-top:clamp(2px,.8vh,8px)" style-hover="background:#1E563C;color:#F3EFE6">Join the waitlist</a>
-      </div>
-      <!-- 2 -->
-      <div data-copy="2" style="position:absolute;inset:clamp(40px,7vh,80px) clamp(16px,4vw,40px) clamp(24px,4vh,40px);display:flex;align-items:var(--copyAlign,center);opacity:0">
-        <h2 style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(34px,min(5vw,8.5svh),92px);line-height:.95;max-width:var(--copyMax,min(14ch,44vw));text-wrap:pretty">Chatbots give you options <span style="color:#1E563C">Eura gives you opinions</span></h2>
       </div>
       <!-- 3 -->
       <div data-copy="3" style="position:absolute;inset:clamp(40px,7vh,80px) clamp(16px,4vw,40px) clamp(24px,4vh,40px);display:grid;grid-template-rows:auto 1fr;justify-items:center;text-align:center;opacity:0">
-        <h2 style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(26px,min(3.6vw,6svh),60px);line-height:.98;max-width:22ch;text-wrap:balance">A feed shows you everything <span style="color:#1E563C">Eura chooses eight</span></h2>
+        <h2 style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(26px,min(3.6vw,6svh),60px);line-height:.98;max-width:34ch;text-wrap:balance">Feeds show you everything <span style="display:block;color:#1E563C">Eura picks 8 pieces just for you</span></h2>
         <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.4vh,16px);padding-bottom:clamp(12px,3vh,30px)">
           <div class="ui-label" style="font-size:clamp(80px,min(15vw,24svh),240px);font-weight:600;line-height:1;letter-spacing:-.06em;font-variant-numeric:tabular-nums">{{ bigNum }}</div>
           <div class="ui-label" ref="{{ capRef }}" style="font-size:clamp(10px,.9vw,12px);letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#1E563C">{{ numLine }}</div>
@@ -180,24 +147,24 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
     <div class="rv-panel-stack" style="display:var(--rvPanelsDisp,contents);gap:clamp(48px,10vh,96px)">
       <div data-rv="1" style="position:var(--rvPanelPos,absolute);inset:var(--rvInset,0);display:var(--rvPanelDisp,block);gap:18px">
         <div data-head="1" style="position:var(--rvCopyPos,absolute);left:var(--rvCopyL,calc(50% - min(41vw,520px)));bottom:var(--rvHeadB,calc(50% + 10px));max-width:var(--rvCopyMax,min(40vw,520px));display:grid;gap:14px;pointer-events:none">
-          <h3 style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(30px,min(4.4vw,7.5svh),76px);line-height:.95;text-wrap:pretty">Eight things worth seeing</h3>
+          <h3 style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(30px,min(4.4vw,7.5svh),76px);line-height:.95;text-wrap:pretty">Fashion questions get fashion answers</h3>
         </div>
-        <div data-phone="1" style="position:var(--rvPhPos,absolute);left:var(--rvPhL,50%);top:var(--rvPhT,50%);width:var(--rvPhW,clamp(180px,20vw,290px));background:#171612;border-radius:34px;padding:8px;box-shadow:0 34px 80px rgba(23,22,18,.3);will-change:transform;pointer-events:none;justify-self:var(--rvPhJust,start)"><div style="position:relative;width:100%;aspect-ratio:9/19.5;border-radius:26px;overflow:hidden;background:#1C1A16;transform:translateZ(0)"><video src="./eura-mart-demo.mp4" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" autoPlay="{{ true }}" preload="auto" aria-label="Eura's Edit: eight picks in the Mart" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block"></video></div></div>
-        <p data-desc="1" style="position:var(--rvCopyPos,absolute);left:var(--rvCopyL,calc(50% - min(41vw,520px)));top:var(--rvDescT,calc(50% + 10px));max-width:var(--rvCopyMax,min(40vw,520px));font-size:clamp(13px,1.05vw,16px);line-height:1.6;color:rgba(23,22,18,.82);text-wrap:pretty;pointer-events:none">Tell Eura anything More running shoes Italy in October Nothing navy She builds your next eight around it</p>
+        <div data-phone="1" style="position:var(--rvPhPos,absolute);left:var(--rvPhL,50%);top:var(--rvPhT,50%);width:var(--rvPhW,clamp(180px,20vw,290px));background:#171612;border-radius:34px;padding:8px;box-shadow:0 34px 80px rgba(23,22,18,.3);will-change:transform;pointer-events:none;justify-self:var(--rvPhJust,start)"><img src="./eura-chat.png" alt="Eura on dressing like Tyler, the Creator" style="display:block;width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:50% 0;border-radius:26px"></div>
+        <p data-desc="1" style="position:var(--rvCopyPos,absolute);left:var(--rvCopyL,calc(50% - min(41vw,520px)));top:var(--rvDescT,calc(50% + 10px));max-width:var(--rvCopyMax,min(40vw,520px));font-size:clamp(13px,1.05vw,16px);line-height:1.6;color:rgba(23,22,18,.82);text-wrap:pretty;pointer-events:none">Bring her an artist, an era or a photo and she breaks down what makes it work, then translates it into something you'd actually wear</p>
       </div>
       <div data-rv="2" style="position:var(--rvPanelPos,absolute);inset:var(--rvInset,0);display:var(--rvPanelDisp,block);gap:18px">
         <div data-head="2" style="position:var(--rvCopyPos,absolute);left:var(--rvCopyL,calc(50% - min(41vw,520px)));bottom:var(--rvHeadB,calc(50% + 10px));max-width:var(--rvCopyMax,min(40vw,520px));display:grid;gap:14px;pointer-events:none">
-          <h3 style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(30px,min(4.4vw,7.5svh),76px);line-height:.95;text-wrap:pretty">Talk it through Or type it out</h3>
+          <h3 style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(30px,min(4.4vw,7.5svh),76px);line-height:.95;text-wrap:pretty">Ask while you're getting dressed</h3>
         </div>
         <div data-phone="2" style="position:var(--rvPhPos,absolute);left:var(--rvPhL,50%);top:var(--rvPhT,50%);width:var(--rvPhW,clamp(180px,20vw,290px));background:#171612;border-radius:34px;padding:8px;box-shadow:0 34px 80px rgba(23,22,18,.3);will-change:transform;pointer-events:none;justify-self:var(--rvPhJust,start)"><div style="position:relative;width:100%;aspect-ratio:9/19.5;border-radius:26px;overflow:hidden;background:#1C1A16;transform:translateZ(0)"><video src="./eura-voice-demo.mp4" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" autoPlay="{{ true }}" preload="auto" aria-label="Talking to Eura" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block"></video></div></div>
-        <p data-desc="2" style="position:var(--rvCopyPos,absolute);left:var(--rvCopyL,calc(50% - min(41vw,520px)));top:var(--rvDescT,calc(50% + 10px));max-width:var(--rvCopyMax,min(40vw,520px));font-size:clamp(13px,1.05vw,16px);line-height:1.6;color:rgba(23,22,18,.82);text-wrap:pretty;pointer-events:none">Where you're going What you have on What doesn't feel right However you ask, Eura tells you what to do next</p>
+        <p data-desc="2" style="position:var(--rvCopyPos,absolute);left:var(--rvCopyL,calc(50% - min(41vw,520px)));top:var(--rvDescT,calc(50% + 10px));max-width:var(--rvCopyMax,min(40vw,520px));font-size:clamp(13px,1.05vw,16px);line-height:1.6;color:rgba(23,22,18,.82);text-wrap:pretty;pointer-events:none">Tell her where you're going and what you have on, and she makes the call: keep it, swap it, or try this instead</p>
       </div>
       <div data-rv="3" style="position:var(--rvPanelPos,absolute);inset:var(--rvInset,0);display:var(--rvPanelDisp,block);gap:18px">
         <div data-head="3" style="position:var(--rvCopyPos,absolute);left:var(--rvCopyL,calc(50% - min(41vw,520px)));bottom:var(--rvHeadB,calc(50% + 10px));max-width:var(--rvCopyMax,min(40vw,520px));display:grid;gap:14px;pointer-events:none">
-          <h3 style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(30px,min(4.4vw,7.5svh),76px);line-height:.95;text-wrap:pretty">Inspiration without the impersonation</h3>
+          <h3 style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(30px,min(4.4vw,7.5svh),76px);line-height:.95;text-wrap:pretty">Eight picks, each for a reason</h3>
         </div>
-        <div data-phone="3" style="position:var(--rvPhPos,absolute);left:var(--rvPhL,50%);top:var(--rvPhT,50%);width:var(--rvPhW,clamp(180px,20vw,290px));background:#171612;border-radius:34px;padding:8px;box-shadow:0 34px 80px rgba(23,22,18,.3);will-change:transform;pointer-events:none;justify-self:var(--rvPhJust,start)"><img src="./eura-chat.png" alt="Eura on dressing like Tyler, the Creator" style="display:block;width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:50% 0;border-radius:26px"></div>
-        <p data-desc="3" style="position:var(--rvCopyPos,absolute);left:var(--rvCopyL,calc(50% - min(41vw,520px)));top:var(--rvDescT,calc(50% + 10px));max-width:var(--rvCopyMax,min(40vw,520px));font-size:clamp(13px,1.05vw,16px);line-height:1.6;color:rgba(23,22,18,.82);text-wrap:pretty;pointer-events:none">Bring her an artist, an era or a photo She pulls out what makes it work and translates it into something you would actually wear</p>
+        <div data-phone="3" style="position:var(--rvPhPos,absolute);left:var(--rvPhL,50%);top:var(--rvPhT,50%);width:var(--rvPhW,clamp(180px,20vw,290px));background:#171612;border-radius:34px;padding:8px;box-shadow:0 34px 80px rgba(23,22,18,.3);will-change:transform;pointer-events:none;justify-self:var(--rvPhJust,start)"><div style="position:relative;width:100%;aspect-ratio:9/19.5;border-radius:26px;overflow:hidden;background:#1C1A16;transform:translateZ(0)"><video src="./eura-mart-demo.mp4" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" autoPlay="{{ true }}" preload="auto" aria-label="Eura's Edit: eight picks in the Mart" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block"></video></div></div>
+        <p data-desc="3" style="position:var(--rvCopyPos,absolute);left:var(--rvCopyL,calc(50% - min(41vw,520px)));top:var(--rvDescT,calc(50% + 10px));max-width:var(--rvCopyMax,min(40vw,520px));font-size:clamp(13px,1.05vw,16px);line-height:1.6;color:rgba(23,22,18,.82);text-wrap:pretty;pointer-events:none">Tell her what you want, like more running shoes or nothing navy, and she builds your next eight around your taste</p>
       </div>
     </div>
   </div>
@@ -237,12 +204,6 @@ class Component extends DCLogic {
     { start: 11.811, text: "The pieces still work" },
     { start: 13.286, text: "The uniform doesn't" }
   ];
-  // placeholder until the real ChatGPT answer is pasted in
-  gpt = "It really depends on the vibe you're going for! A jacket can add polish, but if you'd like a more relaxed look you could leave it off.";
-  // beat 4 exchange: swap freely
-  memTitle = 'She recognizes why you keep rejecting things';
-  memYou = 'Would I actually wear this jacket?';
-  memEura = 'Probably not. You like the suede, but it repeats the two things you keep returning: cropped hems and loud hardware. Wait for a cleaner overshirt cut.';
   poses = { 1: { x: 50, y: 56, s: .95 }, 2: { x: 68, y: 52, s: 1 } };
 
   retro() { const v = this.props.retro; return v == null ? 1 : Math.max(0, Math.min(1.5, v)); }
@@ -392,13 +353,10 @@ class Component extends DCLogic {
     }
     gsap.set(tv, pose(1)); gsap.set(c[1], { opacity: 1 }); if (pw) gsap.set(pw, { opacity: 1 });
     const tl = gsap.timeline({ scrollTrigger: { trigger: pin, start: 'top top', end: 'bottom bottom', scrub: .6, onUpdate: s => this.onScroll(s.progress) } });
-    // .22 the set finds its pose and beat 2 lands · .46 the screen empties into pixels · .80 she remembers
-    tl.to(c[1], { opacity: 0, y: -30, duration: .06 }, .2)
-      .to(tv, { ...pose(2), duration: .1, ease: 'power2.inOut' }, .22)
-      .fromTo(c[2], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .06 }, .26)
-      .to(c[2], { opacity: 0, y: -30, duration: .05 }, .44)
-      .to(tv, { scale: .12, opacity: 0, duration: .09, ease: 'power2.in' }, .46)
-      .fromTo(c[3], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .06 }, .53)
+    // .2 the opening lifts · .28 the screen empties into pixels · .37 the eight
+    tl.to(c[1], { opacity: 0, y: -30, duration: .08 }, .2)
+      .to(tv, { scale: .12, opacity: 0, duration: .12, ease: 'power2.in' }, .28)
+      .fromTo(c[3], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .08 }, .37)
       .to({}, { duration: .02 }, .98);
     this.tl = tl;
     if (!this.onResize) { this.onResize = () => { clearTimeout(this.rz); this.rz = setTimeout(() => { try { this.tl.scrollTrigger.kill(); this.tl.kill(); } catch (e) {} this.build(); }, 200); }; addEventListener('resize', this.onResize); }
@@ -423,7 +381,8 @@ class Component extends DCLogic {
   pauseDemos() { const rv = this.refs.rv.current; if (rv) rv.querySelectorAll('video').forEach(v => v.pause()); }
   playDemo(index) {
     const rv = this.refs.rv.current; if (!rv) return;
-    rv.querySelectorAll('video').forEach((v, i) => {
+    rv.querySelectorAll('[data-phone]').forEach((ph, i) => {
+      const v = ph.querySelector('video'); if (!v) return;
       v.muted = true; v.loop = true;
       if (i !== index) return v.pause();
       const p = v.play(); if (p && p.catch) p.catch(() => {});
@@ -466,11 +425,11 @@ class Component extends DCLogic {
   }
   onScroll(p) {
     const cl = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
-    this.pEmit = cl((p - .46) / .10); this.pEmitP = p;
-    this.pNum = cl((p - .58) / .13);
+    this.pEmit = cl((p - .28) / .13); this.pEmitP = p;
+    this.pNum = cl((p - .44) / .17);
     const v = Math.round(8000 - 7992 * Math.pow(this.pNum, .6));
     if (v !== this.state.num) this.setState({ num: v });
-    const real = p < .22 ? 1 : p < .46 ? 2 : 3;
+    const real = p < .28 ? 1 : 3;
     if (real !== this.state.ch) {
       clearTimeout(this.staticT);
       const a = this.audio(); if (a) a.pause(); cancelAnimationFrame(this.captionRaf); clearTimeout(this.fallback);
@@ -510,8 +469,14 @@ class Component extends DCLogic {
   startParticles() {
     const c = this.refs.part && this.refs.part.current;
     if (!c) { if ((this.tries = (this.tries || 0) + 1) < 60) this.partRaf = requestAnimationFrame(() => this.startParticles()); return; }
-    const ctx = c.getContext('2d'), N = 2400, pts = [];
-    for (let i = 0; i < N; i++) pts.push({ sx: Math.random(), sy: Math.random(), fx: Math.random(), fy: Math.random(), j: Math.random(), k: ((i * 7919) % 1000) / 1000, d: .6 + Math.random() * .4 });
+    const ctx = c.getContext('2d'), N = 3600, pts = [];
+    // dots are shared out by garment area, so every silhouette has the same density
+    const masks = this.garmentMasks(), total = masks.reduce((n, m) => n + m.length, 0);
+    for (let i = 0, gi = 0, seen = 0; i < N; i++) {
+      while (gi < 7 && (i + .5) / N * total > seen + masks[gi].length) seen += masks[gi++].length;
+      const m = masks[gi], spot = m[Math.floor(Math.random() * m.length)];
+      pts.push({ g: gi, sx: Math.random(), sy: Math.random(), fx: Math.random(), fy: Math.random(), j: spot[0] + Math.random() * .01, k: spot[1] + Math.random() * .008, d: .6 + Math.random() * .4 });
+    }
     let last = -2, lastW = 0;
     const draw = () => {
       const cl3 = (v) => v < 0 ? 0 : v > 1 ? 1 : v; const w = c.clientWidth, h = c.clientHeight, e1 = this.pEmit || 0, e2 = this.pNum || 0, key = e1 * 3 + e2 + (this.pEmitP || 0) * 7;
@@ -524,15 +489,15 @@ class Component extends DCLogic {
           const src = this.src || { x: w * .4, y: h * .4, w: w * .2, h: h * .2 };
           const a2 = e2 * e2 * (3 - 2 * e2);
           const cap = this.refs.cap && this.refs.cap.current, cb = cap ? cap.getBoundingClientRect() : null, cr = c.getBoundingClientRect();
-          const gap = 10, tile = Math.min((w * .5 - 7 * gap) / 8, 56), gx = (w - (8 * tile + 7 * gap)) / 2, gy = cb ? Math.min(cb.bottom - cr.top + 28, h * .8) : h * .68;
+          const narrow = w < 700, gap = narrow ? 6 : 12, tile = Math.min(((narrow ? w * .94 : w * .5) - 7 * gap) / 8, 64), gx = (w - (8 * tile + 7 * gap)) / 2, gy = cb ? Math.min(cb.bottom - cr.top + 28, h * .8) : h * .68;
           for (let i = 0; i < N; i++) {
             const q = pts[i], t = Math.min(1, e1 / q.d), a1 = t * t * (3 - 2 * t);
             const x0 = src.x + q.sx * src.w, y0 = src.y + q.sy * src.h;
             let x = x0 + (q.fx * w - x0) * a1, y = y0 + (q.fy * h - y0) * a1;
-            const tx = gx + (i % 8) * (tile + gap) + q.j * tile, ty = gy + q.k * tile * 1.25;
+            const tx = gx + q.g * (tile + gap) + q.j * tile, ty = gy + q.k * tile * 1.25;
             x += (tx - x) * a2; y += (ty - y) * a2;
             ctx.fillStyle = `rgba(23,22,18,${(.12 + .42 * a1) * (1 + a2 * .6)})`;
-            const sz = 1.5 + a1 * .6 + a2 * 1.2;
+            const sz = 1.5 + a1 * .6 + a2 * .3;
             ctx.fillRect(x, y, sz, sz);
           }
         }
@@ -540,6 +505,29 @@ class Component extends DCLogic {
       this.partRaf = requestAnimationFrame(draw);
     };
     draw();
+  }
+  // the eight picks: jacket, tee, trousers, cap, dress, shorts, boot, tote.
+  // Each is drawn into a 100x125 box; the filled pixels become landing spots for the dots.
+  garmentMasks() {
+    const W = 100, H = 125, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const g = cv.getContext('2d', { willReadFrequently: true });
+    const poly = (pts) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x * W, y * H) : g.moveTo(x * W, y * H)); g.closePath(); g.fill(); };
+    const shapes = [
+      () => poly([[.32,.06],[.5,.16],[.68,.06],[.92,.16],[1,.8],[.86,.82],[.82,.38],[.82,.96],[.18,.96],[.18,.38],[.14,.82],[0,.8],[.08,.16]]),
+      () => poly([[.3,.12],[.4,.12],[.45,.17],[.55,.17],[.6,.12],[.7,.12],[1,.3],[.88,.46],[.78,.4],[.78,.9],[.22,.9],[.22,.4],[.12,.46],[0,.3]]),
+      () => poly([[.2,.04],[.8,.04],[.86,.97],[.58,.97],[.5,.36],[.42,.97],[.14,.97]]),
+      () => { g.beginPath(); g.arc(.42 * W, .62 * H, .3 * W, Math.PI, 0); g.closePath(); g.fill(); poly([[.4,.58],[.98,.6],[.98,.67],[.4,.67]]); },
+      () => poly([[.36,.04],[.64,.04],[.67,.32],[.93,.96],[.07,.96],[.33,.32]]),
+      () => poly([[.14,.24],[.86,.24],[.92,.76],[.57,.76],[.5,.5],[.43,.76],[.08,.76]]),
+      () => poly([[.22,.12],[.58,.12],[.6,.6],[.9,.7],[.97,.82],[.97,.92],[.18,.92],[.2,.6]]),
+      () => { poly([[.12,.42],[.88,.42],[.93,.95],[.07,.95]]); g.lineWidth = .07 * W; g.beginPath(); g.arc(.5 * W, .42 * H, .22 * W, Math.PI, 0); g.stroke(); }
+    ];
+    return shapes.map(draw => {
+      g.clearRect(0, 0, W, H); g.fillStyle = '#000'; g.strokeStyle = '#000'; draw();
+      const d = g.getImageData(0, 0, W, H).data, inside = [];
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 128) inside.push([x / W, y / H]);
+      return inside.length ? inside : [[.5, .5]];
+    });
   }
   audio() { return this.refs.audio.current; }
   captionAt(t) {
@@ -663,7 +651,7 @@ class Component extends DCLogic {
       muteDisplay: c2 ? 'flex' : 'none', muteLabel: s.muted ? 'Unmute Eura' : 'Mute Eura', muteColor: s.muted ? '#C9C2B4' : 'var(--ph,#44DD66)',
       soundWaveO: s.muted ? 0 : 1, muteSlashO: s.muted ? 1 : 0,
       powerBg: on ? 'var(--ph,#44DD66)' : '#5A2A22', powerGlow: on ? '0 0 8px var(--ph,#44DD66)' : 'none',
-      bigNum: s.num >= 1000 ? s.num.toLocaleString('en-US') : String(s.num), numLine: s.num > 200 ? 'things the algorithm shows you' : 'chosen around your taste',
+      bigNum: s.num >= 1000 ? s.num.toLocaleString('en-US') : String(s.num), numLine: s.num > 200 ? 'things the algorithm shows you' : 'Chosen for you',
       email: s.email, status: s.status, onEmail: (e) => this.setState({ email: e.target.value }),
       submit: (e) => {
         e.preventDefault(); const email = s.email.trim(); if (!email) return;
