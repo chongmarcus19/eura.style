@@ -48,15 +48,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
   .access-inner{width:min(100%,1800px);margin-inline:auto;grid-template-columns:minmax(0,1fr) minmax(300px,560px)!important}
 }
 @media(max-width:999px){
-  .hero-sequence{height:420svh!important}
-  .rv-panel-stack{gap:clamp(48px,7vh,64px)!important}
+  .hero-sequence{height:340svh!important}
+  .rv-panel-stack{gap:clamp(88px,13vh,120px)!important}
   [data-rv]{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;row-gap:clamp(16px,4vw,22px)!important}
   [data-rv] [data-head],[data-rv] [data-desc]{justify-self:center;width:min(100%,34rem);text-align:center}
   [data-rv] [data-head]{order:1;justify-items:center}
   [data-rv] [data-desc]{order:2}
-  [data-phone]{order:3;justify-self:center!important;margin-top:4px}
+  [data-phone]{order:3;justify-self:center!important;margin-top:14px}
   .memory-card{width:100%!important;max-width:720px;margin-inline:auto;padding-inline:clamp(4px,1.5vw,10px)}
   .access-inner{justify-items:center;text-align:center}
+  .access-section{min-height:auto!important;padding-top:clamp(96px,12vh,128px)!important}
   .access-form{width:min(100%,560px);margin-inline:auto}
   .access-status{justify-content:center!important}
 }
@@ -130,9 +131,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
         <a class="ui-label" href="#access" onClick="{{ goAccess }}" style="pointer-events:auto;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;background:#171612;color:#F3EFE6;padding:0 30px;min-height:50px;display:inline-flex;align-items:center;white-space:nowrap;margin-top:clamp(2px,.8vh,8px)" style-hover="background:#1E563C;color:#F3EFE6">Join the waitlist</a>
       </div>
       <!-- 3 -->
-      <div data-copy="3" style="position:absolute;inset:clamp(40px,7vh,80px) clamp(16px,4vw,40px) clamp(24px,4vh,40px);display:grid;grid-template-rows:auto 1fr;justify-items:center;text-align:center;opacity:0">
+      <div data-copy="3" style="position:absolute;inset:clamp(40px,7vh,80px) clamp(16px,4vw,40px) clamp(24px,4vh,40px);display:grid;grid-template-rows:auto auto;align-content:center;row-gap:clamp(28px,6vh,64px);justify-items:center;text-align:center;opacity:0">
         <h2 style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(26px,min(3.6vw,6svh),60px);line-height:.98;max-width:34ch;text-wrap:balance">Feeds show you everything <span style="display:block;color:#1E563C">Eura picks 8 pieces just for you</span></h2>
-        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.4vh,16px);padding-bottom:clamp(12px,3vh,30px)">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.4vh,16px);padding-bottom:clamp(84px,13vh,116px)">
           <div class="ui-label" style="font-size:clamp(80px,min(15vw,24svh),240px);font-weight:600;line-height:1;letter-spacing:-.06em;font-variant-numeric:tabular-nums">{{ bigNum }}</div>
           <div class="ui-label" ref="{{ capRef }}" style="font-size:clamp(10px,.9vw,12px);letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#1E563C">{{ numLine }}</div>
         </div>
