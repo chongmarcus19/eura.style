@@ -43,12 +43,25 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
 .crt-pointer-noise{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.52) 0 1px,rgba(0,0,0,.62) 1px 3px),repeating-linear-gradient(90deg,transparent 0 4px,color-mix(in srgb,var(--ph,#44DD66) 48%,transparent) 4px 5px),linear-gradient(90deg,transparent 0 44%,color-mix(in srgb,var(--ph,#44DD66) 34%,transparent) 48% 52%,transparent 56%);-webkit-mask-image:radial-gradient(circle 112px at var(--crt-x,50%) var(--crt-y,50%),#000 0%,rgba(0,0,0,.92) 42%,transparent 100%);mask-image:radial-gradient(circle 112px at var(--crt-x,50%) var(--crt-y,50%),#000 0%,rgba(0,0,0,.92) 42%,transparent 100%);mix-blend-mode:screen;animation:staticshift .08s steps(2) infinite}
 .crt-pointer-dot{position:absolute;left:var(--crt-x,50%);top:var(--crt-y,50%);width:9px;height:9px;border:1px solid color-mix(in srgb,var(--ph,#44DD66) 90%,white);border-radius:1px;background:color-mix(in srgb,var(--ph,#44DD66) 82%,transparent);box-shadow:0 0 8px var(--ph,#44DD66),0 0 20px color-mix(in srgb,var(--ph,#44DD66) 72%,transparent);transform:translate(-50%,-50%)}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.crt-pointer-field{display:block}}
-.expertise-section{position:relative;z-index:1;padding:clamp(44px,7vw,104px) clamp(20px,6vw,88px);background:#F3EFE6}
-.expertise-inner{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:clamp(32px,7vw,112px);max-width:1280px;margin:0 auto;padding:clamp(32px,5vw,64px) 0;border-top:1px solid rgba(23,22,18,.25);border-bottom:1px solid rgba(23,22,18,.25)}
-.expertise-inner h2{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(32px,4.2vw,68px);letter-spacing:-.035em;line-height:.98;text-wrap:balance}
-.expertise-inner h2 span{display:block;color:#1E563C}
-.expertise-inner p{max-width:46ch;font-size:clamp(15px,1.3vw,19px);line-height:1.6;color:rgba(23,22,18,.82);text-wrap:pretty}
-@media(max-width:760px){.expertise-inner{grid-template-columns:minmax(0,1fr);gap:22px;text-align:center;justify-items:center}.expertise-inner h2{max-width:18ch}.expertise-inner p{max-width:38ch}}
+.expertise-beat{position:absolute;inset:0;z-index:2;pointer-events:none}
+.expertise-copy{position:absolute;left:calc(50% - min(41vw,520px));top:0;bottom:0;width:min(35vw,490px);display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.4vh,24px)}
+.expertise-copy h2{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(30px,min(4.4vw,7.5svh),76px);line-height:.95;text-wrap:pretty}
+.expertise-copy h2 span{display:block;color:#1E563C}
+.expertise-copy p{max-width:48ch;font-size:clamp(13px,1.05vw,16px);line-height:1.6;color:rgba(23,22,18,.82);text-wrap:pretty}
+.expertise-graph{position:absolute;left:calc(50% + min(13.5vw,280px));top:50%;transform:translate(-50%,-50%);width:min(27vw,400px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.8vw,42px)}
+.expertise-junction{position:absolute;inset:0;background:linear-gradient(rgba(30,86,60,.38),rgba(30,86,60,.38)) center/100% 1px no-repeat,linear-gradient(rgba(30,86,60,.38),rgba(30,86,60,.38)) center/1px 100% no-repeat;pointer-events:none}
+.expertise-junction::after{content:'';position:absolute;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%);background:#1E563C;box-shadow:0 0 0 4px #F3EFE6}
+.expertise-principle{position:relative;z-index:1;display:grid;align-content:start;gap:8px;padding:clamp(13px,1.3vw,21px);border:1px solid rgba(30,86,60,.48);background:#F3EFE6;min-height:clamp(92px,11vh,116px);will-change:transform,opacity}
+.expertise-principle strong{color:#1E563C;font-family:'IBM Plex Mono',monospace;font-size:clamp(10px,.85vw,12px);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.expertise-principle span{font-size:clamp(13px,1.2vw,17px);line-height:1.3;font-weight:500}
+.rv-flow .expertise-beat{position:relative;inset:auto;order:0;display:grid;gap:clamp(24px,5vw,42px);width:min(100%,34rem);margin:0 auto clamp(24px,6vw,48px);text-align:center;justify-items:center}
+.rv-flow .expertise-copy{position:relative;inset:auto;width:100%;align-items:center}
+.rv-flow .expertise-copy h2{max-width:19ch}
+.rv-flow .expertise-copy p{max-width:44ch}
+.rv-flow .expertise-graph{position:relative;inset:auto;transform:none;width:min(100%,380px);gap:20px;text-align:left}
+.rv-flow .expertise-principle{min-height:88px;padding:14px}
+@media(max-width:999px){.expertise-beat{position:relative;inset:auto;order:0;display:grid;gap:clamp(24px,5vw,42px);width:min(100%,34rem);margin:0 auto clamp(24px,6vw,48px);text-align:center;justify-items:center}.expertise-copy{position:relative;inset:auto;width:100%;align-items:center}.expertise-copy h2{max-width:19ch}.expertise-copy p{max-width:44ch}.expertise-graph{position:relative;inset:auto;transform:none;width:min(100%,380px);gap:20px;text-align:left}.expertise-principle{min-height:88px;padding:14px}}
+@media(max-width:360px){.expertise-graph,.rv-flow .expertise-graph{gap:14px}.expertise-principle,.rv-flow .expertise-principle{padding:10px}.expertise-principle strong{letter-spacing:.02em}}
 @media(min-width:1000px){
   .hero-sequence{--hero-copy-bottom:clamp(72px,9svh,104px)}
   .access-inner{width:min(100%,1800px);margin-inline:auto;grid-template-columns:minmax(0,1fr) minmax(300px,560px)!important}
@@ -148,19 +161,25 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
   </div>
 </section>
 
-<!-- REAL FASHION KNOWLEDGE. -->
-<section class="expertise-section" aria-labelledby="expertise-title">
-  <div class="expertise-inner">
-    <h2 id="expertise-title">Real fashion knowledge. <span>Not generic advice.</span></h2>
-    <p>Eura draws on hundreds of carefully curated styling principles from fashion stylists, writers, and trusted publications. From fit and proportion to color and cultural context, there's a reason behind her advice.</p>
-  </div>
-</section>
-
 <!-- INSIDE EURA. the app, one screen at a time. -->
-<section ref="{{ rvRef }}" data-screen-label="Inside Eura" style="position:relative;z-index:1;height:var(--rvH,330svh)">
+<section ref="{{ rvRef }}" data-screen-label="Inside Eura" style="position:relative;z-index:1;height:var(--rvH,430svh)">
   <div style="position:var(--rvSticky,sticky);top:0;height:var(--rvStH,100svh);overflow:hidden;padding:var(--rvPad,0);background:rgba(243,239,230,.18)">
     <div class="rv-panel-stack" style="display:var(--rvPanelsDisp,contents);gap:clamp(48px,10vh,96px)">
+      <!-- Knowledge is the opening beat of this same app reveal: the principles converge into the first phone. -->
       <div data-rv="1" style="position:var(--rvPanelPos,absolute);inset:var(--rvInset,0);display:var(--rvPanelDisp,block);gap:18px">
+        <section class="expertise-beat" aria-labelledby="expertise-title">
+          <div class="expertise-copy">
+            <h2 id="expertise-title">Real fashion knowledge. <span>Not generic advice.</span></h2>
+            <p>Eura draws on hundreds of carefully curated styling principles from fashion stylists, writers, and trusted publications. From fit and proportion to color and cultural context, there's a reason behind her advice.</p>
+          </div>
+          <div class="expertise-graph" aria-label="Styling principles illustrated in the following conversation">
+            <div class="expertise-junction" aria-hidden="true"></div>
+            <div class="expertise-principle"><strong>Proportion</strong><span>Relaxed, cropped trousers</span></div>
+            <div class="expertise-principle"><strong>Color</strong><span>A muted palette</span></div>
+            <div class="expertise-principle"><strong>Layering</strong><span>A knit over a collar</span></div>
+            <div class="expertise-principle"><strong>Contrast</strong><span>Preppy meets casual</span></div>
+          </div>
+        </section>
         <div data-head="1" style="position:var(--rvCopyPos,absolute);left:var(--rvCopyL,calc(50% - min(41vw,520px)));bottom:var(--rvHeadB,calc(50% + 10px));max-width:var(--rvCopyMax,min(40vw,520px));display:grid;gap:14px;pointer-events:none">
           <h3 style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(30px,min(4.4vw,7.5svh),76px);line-height:.95;text-wrap:pretty">Fashion questions get fashion answers</h3>
         </div>
@@ -390,6 +409,7 @@ class Component extends DCLogic {
   }
   rvFlow(flow) {
     const r = this.refs.root.current; if (!r) return;
+    r.classList.toggle('rv-flow', flow);
     const v = flow ? { '--rvH': 'auto', '--rvSticky': 'relative', '--rvStH': 'auto', '--rvPad': 'clamp(48px,7vh,72px) clamp(18px,5vw,32px) clamp(40px,6vh,64px)', '--rvPanelPos': 'relative', '--rvInset': 'auto', '--rvPanelDisp': 'grid', '--rvPanelsDisp': 'grid', '--rvCopyPos': 'relative', '--rvCopyL': 'auto', '--rvHeadB': 'auto', '--rvDescT': 'auto', '--rvCopyMax': '34rem', '--rvPhPos': 'relative', '--rvPhL': 'auto', '--rvPhT': 'auto', '--rvPhW': 'min(72vw,280px)', '--rvPhJust': 'center' } : {};
     ['--rvH','--rvSticky','--rvStH','--rvPad','--rvPanelPos','--rvInset','--rvPanelDisp','--rvPanelsDisp','--rvCopyPos','--rvCopyL','--rvHeadB','--rvDescT','--rvCopyMax','--rvPhPos','--rvPhL','--rvPhT','--rvPhW','--rvPhJust'].forEach(k => v[k] ? r.style.setProperty(k, v[k]) : r.style.removeProperty(k));
   }
@@ -408,13 +428,33 @@ class Component extends DCLogic {
     this.pauseDemos();
     if (this.demoSTs) this.demoSTs.forEach(t => { try { t.kill(); } catch (e) {} });
     this.demoSTs = [];
-    if (this.rvTl) { try { this.rvTl.scrollTrigger && this.rvTl.scrollTrigger.kill(); this.rvTl.kill(); } catch (e) {} this.rvTl = null; }
+    for (const key of ['rvTl','knowledgeTl']) {
+      if (this[key]) { try { this[key].scrollTrigger && this[key].scrollTrigger.kill(); this[key].kill(); } catch (e) {} this[key] = null; }
+    }
     const panels = [1,2,3].map(k => rv.querySelector('[data-rv="' + k + '"]')), phones = [1,2,3].map(k => rv.querySelector('[data-phone="' + k + '"]')), heads = [1,2,3].map(k => rv.querySelector('[data-head="' + k + '"]')), descs = [1,2,3].map(k => rv.querySelector('[data-desc="' + k + '"]'));
-    const all = [...phones, ...heads, ...descs].filter(Boolean);
-    const flow = narrow || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const knowledge = rv.querySelector('.expertise-beat'), copy = knowledge && knowledge.querySelector('.expertise-copy'), graph = knowledge && knowledge.querySelector('.expertise-graph'), junction = knowledge && knowledge.querySelector('.expertise-junction'), cards = knowledge ? Array.from(knowledge.querySelectorAll('.expertise-principle')) : [];
+    const hasKnowledge = Boolean(copy && graph && junction && cards.length);
+    const all = [...phones, ...heads, ...descs, copy, junction, ...cards].filter(Boolean);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, flow = narrow || reduce;
     this.rvFlow(flow);
     gsap.set(all, { clearProps: 'transform,translate,rotate,scale,x,y,opacity' });
+    // Measure the node centers before GSAP transforms any of them. The graph and
+    // the actual first phone share the same focal point in the desktop layout.
+    const converge = () => {
+      const center = graph.getBoundingClientRect();
+      return cards.map(card => { const b = card.getBoundingClientRect(); return { x: center.left + center.width / 2 - b.left - b.width / 2, y: center.top + center.height / 2 - b.top - b.height / 2 }; });
+    };
     if (flow || phones.some(p => !p)) {
+      if (hasKnowledge && !reduce) {
+        const offsets = converge();
+        const kt = gsap.timeline({ scrollTrigger: { trigger: graph, start: 'top 92%', end: 'bottom 6%', scrub: .35 } });
+        kt.fromTo(cards, { opacity: .35, y: 14 }, { opacity: 1, y: 0, duration: .14, stagger: .025, ease: 'power2.out' }, 0)
+          .fromTo(junction, { opacity: .15 }, { opacity: 1, duration: .13 }, .03)
+          .fromTo(cards, { x: 0, y: 0, scale: 1, opacity: 1 }, { x: i => offsets[i].x, y: i => offsets[i].y, scale: .12, opacity: 0, ease: 'power2.inOut', duration: .23, stagger: .015, immediateRender: false }, .70)
+          .to(junction, { opacity: 0, duration: .15 }, .82)
+          .to({}, { duration: .02 }, .98);
+        this.knowledgeTl = kt;
+      }
       phones.forEach((phone, i) => {
         if (!phone || !phone.querySelector('video')) return;
         this.demoSTs.push(ST.create({ trigger: panels[i] || phone, start: i === 0 ? 'top 110%' : 'top 88%', end: 'bottom 18%', onEnter: () => this.playDemo(i), onEnterBack: () => this.playDemo(i), onLeave: () => this.pauseDemos(), onLeaveBack: () => this.pauseDemos() }));
@@ -424,15 +464,30 @@ class Component extends DCLogic {
     const W = innerWidth, Hh = innerHeight, ph = phones[0].offsetHeight || 600;
     const fs = Math.min(1.1, (Hh * .84) / ph);
     const focus = { xPercent: -50, yPercent: -50, x: Math.min(W * .135, 280), y: 0, scale: fs, rotate: 0, opacity: 1 };
-    gsap.set(phones, { ...focus, opacity: 0 }); gsap.set(phones[0], focus);
-    gsap.set([...heads, ...descs], { opacity: 0 }); gsap.set([heads[0], descs[0]], { opacity: 1 });
+    const T = hasKnowledge ? [.34, .56, .78] : [0, .36, .70], d = .06;
+    const demoIndex = progress => progress < T[1] ? 0 : progress < T[2] ? 1 : 2;
+    gsap.set(phones, { ...focus, opacity: 0 });
+    gsap.set([...heads, ...descs], { opacity: 0 });
+    if (!hasKnowledge) { gsap.set(phones[0], focus); gsap.set([heads[0], descs[0]], { opacity: 1 }); }
     this.demoSTs.push(ST.create({ trigger: rv, start: 'top 95%', end: 'top top', onEnter: () => this.playDemo(0), onEnterBack: () => this.playDemo(0), onLeaveBack: () => this.pauseDemos() }));
-    const tl = gsap.timeline({ scrollTrigger: { trigger: rv, start: 'top top', end: 'bottom bottom', scrub: .5, onEnter: () => this.playDemo(0), onEnterBack: self => this.playDemo(self.progress < .52 ? 0 : 1), onUpdate: self => this.playDemo(self.progress < .34 ? 0 : self.progress < .68 ? 1 : 2), onLeave: () => this.pauseDemos(), onLeaveBack: () => this.pauseDemos() } });
-    const T = [0, .36, .70], d = .06;
+    const tl = gsap.timeline({ scrollTrigger: { trigger: rv, start: hasKnowledge ? 'top 75%' : 'top top', end: 'bottom bottom', scrub: .5, onEnter: self => this.playDemo(demoIndex(self.progress)), onEnterBack: self => this.playDemo(demoIndex(self.progress)), onUpdate: self => this.playDemo(demoIndex(self.progress)), onLeave: () => this.pauseDemos(), onLeaveBack: () => this.pauseDemos() } });
+    if (hasKnowledge) {
+      const offsets = converge();
+      gsap.set(cards, { opacity: 0, y: 18 });
+      gsap.set(junction, { opacity: 0 });
+      tl.to(cards, { opacity: 1, y: 0, duration: .065, stagger: .023, ease: 'power2.out' }, .015)
+        .to(junction, { opacity: 1, duration: .08 }, .065)
+        .fromTo(cards, { x: 0, y: 0, scale: 1, opacity: 1 }, { x: i => offsets[i].x, y: i => offsets[i].y, scale: .1, opacity: 0, duration: .09, stagger: .008, ease: 'power2.inOut', immediateRender: false }, .235)
+        .to(junction, { opacity: 0, duration: .06 }, .285)
+        .to(copy, { opacity: 0, y: -20, duration: .07 }, .26);
+    }
     [0,1,2].forEach(i => {
       const t = T[i];
-      if (i) tl.fromTo(phones[i], { ...focus, y: 60, opacity: 0, scale: fs * .92 }, { ...focus, duration: d, ease: 'power2.out', immediateRender: false }, t);
-      if (i) tl.fromTo([heads[i], descs[i]], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: d, stagger: .015, immediateRender: false }, t + .02);
+      // The first phone opens at the point where the principles converge; the next two retain the original reveal.
+      if (i || hasKnowledge) {
+        tl.fromTo(phones[i], { ...focus, y: i ? 60 : 0, opacity: 0, scale: fs * (i ? .92 : .74) }, { ...focus, duration: d, ease: 'power2.out', immediateRender: false }, t);
+        tl.fromTo([heads[i], descs[i]], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: d, stagger: .015, immediateRender: false }, t + .02);
+      }
       if (i < 2) { tl.to(phones[i], { opacity: 0, y: -60, scale: fs * .94, duration: d, ease: 'power2.in' }, T[i + 1] - .01); tl.to([heads[i], descs[i]], { opacity: 0, y: -20, duration: .04 }, T[i + 1] - .01); }
     });
     tl.to({}, { duration: .02 }, .98);
@@ -638,7 +693,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     clearTimeout(this.voiceT); clearTimeout(this.fallback); clearTimeout(this.staticT); clearTimeout(this.powerT1); clearTimeout(this.powerT2); clearTimeout(this.rz); clearTimeout(this.crtFade); clearTimeout(this.reelKick); clearTimeout(this.reelRetry); clearInterval(this.reelWatch); cancelAnimationFrame(this.captionRaf); cancelAnimationFrame(this.partRaf); cancelAnimationFrame(this.grainRaf); this.disarmReelUnlock(); removeEventListener('resize', this.onResize); removeEventListener('scroll', this.onAnalyticsScroll); removeEventListener('pageshow', this.resumeReel); removeEventListener('focus', this.resumeReel); document.removeEventListener('visibilitychange', this.resumeReel);
-    try { this.tl && this.tl.scrollTrigger && this.tl.scrollTrigger.kill(true); this.tl && this.tl.kill(); this.rvTl && this.rvTl.kill(); this.memST && this.memST.kill(true); this.demoSTs && this.demoSTs.forEach(t => t.kill()); } catch (e) {}
+    try { this.tl && this.tl.scrollTrigger && this.tl.scrollTrigger.kill(true); this.tl && this.tl.kill(); this.rvTl && this.rvTl.kill(); this.knowledgeTl && this.knowledgeTl.kill(); this.memST && this.memST.kill(true); this.demoSTs && this.demoSTs.forEach(t => t.kill()); } catch (e) {}
     if (window.ScrollTrigger) window.ScrollTrigger.getAll().forEach(t => { try { t.kill(true); } catch (e) {} });
   }
 
