@@ -49,12 +49,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
 }
 @media(max-width:999px){
   .hero-sequence{height:340svh!important}
-  .rv-panel-stack{gap:clamp(88px,13vh,120px)!important}
-  [data-rv]{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;row-gap:clamp(16px,4vw,22px)!important}
+  .rv-panel-stack{gap:clamp(36px,6svh,72px)!important}
+  [data-rv]{min-height:min(86svh,830px);grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;text-align:center;row-gap:clamp(14px,3.5vw,20px)!important}
   [data-rv] [data-head],[data-rv] [data-desc]{justify-self:center;width:min(100%,34rem);text-align:center}
   [data-rv] [data-head]{order:1;justify-items:center}
   [data-rv] [data-desc]{order:2}
-  [data-phone]{order:3;justify-self:center!important;margin-top:14px}
+  [data-phone]{order:3;justify-self:center!important;margin-top:10px;width:min(72vw,280px,max(200px,29svh))!important}
   .memory-card{width:100%!important;max-width:720px;margin-inline:auto;padding-inline:clamp(4px,1.5vw,10px)}
   .access-inner{justify-items:center;text-align:center}
   .access-section{min-height:auto!important;padding-top:clamp(96px,12vh,128px)!important}
@@ -64,7 +64,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
 @media(max-width:640px){
   .eura-grid-field{background-size:96px 96px}
   .eura-tv{width:min(92vw,620px)!important;padding:14px 14px 12px!important;border-radius:22px 22px 18px 18px!important}
-  [data-phone]{width:min(72vw,280px)!important}
   .memory-section{min-height:auto!important;padding:72px 16px 80px!important;gap:48px!important}
   .memory-row{grid-template-columns:1fr!important;gap:7px!important;padding:18px 0!important}
   .access-section{min-height:auto!important;padding:80px 16px calc(18px + env(safe-area-inset-bottom))!important}
@@ -143,7 +142,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
 </section>
 
 <!-- INSIDE EURA. the app, one screen at a time. -->
-<section ref="{{ rvRef }}" data-screen-label="Inside Eura" style="position:relative;z-index:1;height:var(--rvH,330svh)">
+<section ref="{{ rvRef }}" data-screen-label="Inside Eura" style="position:relative;z-index:1;height:var(--rvH,460svh)">
   <div style="position:var(--rvSticky,sticky);top:0;height:var(--rvStH,100svh);overflow:hidden;padding:var(--rvPad,0);background:rgba(243,239,230,.18)">
     <div class="rv-panel-stack" style="display:var(--rvPanelsDisp,contents);gap:clamp(48px,10vh,96px)">
       <div data-rv="1" style="position:var(--rvPanelPos,absolute);inset:var(--rvInset,0);display:var(--rvPanelDisp,block);gap:18px">
@@ -353,12 +352,15 @@ class Component extends DCLogic {
       rootEl.style.removeProperty('--copyAlign'); rootEl.style.setProperty('--copyMax', '100%'); rootEl.style.removeProperty('--copyBody');
     }
     gsap.set(tv, pose(1)); gsap.set(c[1], { opacity: 1 }); if (pw) gsap.set(pw, { opacity: 1 });
-    const tl = gsap.timeline({ scrollTrigger: { trigger: pin, start: 'top top', end: 'bottom bottom', scrub: .6, onUpdate: s => this.onScroll(s.progress) } });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: pin, start: 'top top', end: 'bottom bottom', scrub: .7 } });
     // .2 the opening lifts · .28 the screen empties into pixels · .37 the eight
     tl.to(c[1], { opacity: 0, y: -30, duration: .08 }, .2)
       .to(tv, { scale: .12, opacity: 0, duration: .12, ease: 'power2.in' }, .28)
       .fromTo(c[3], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .08 }, .37)
       .to({}, { duration: .02 }, .98);
+    // The particles and count follow the rendered (smoothed) timeline, not raw scroll.
+    tl.eventCallback('onUpdate', () => this.onScroll(tl.progress()));
+    this.onScroll(tl.progress());
     this.tl = tl;
     if (!this.onResize) { this.onResize = () => { clearTimeout(this.rz); this.rz = setTimeout(() => { try { this.tl.scrollTrigger.kill(); this.tl.kill(); } catch (e) {} this.build(); }, 200); }; addEventListener('resize', this.onResize); }
     this.buildReveal(gsap, ST, isNarrow());
@@ -379,9 +381,10 @@ class Component extends DCLogic {
     const v = flow ? { '--rvH': 'auto', '--rvSticky': 'relative', '--rvStH': 'auto', '--rvPad': 'clamp(48px,7vh,72px) clamp(18px,5vw,32px) clamp(40px,6vh,64px)', '--rvPanelPos': 'relative', '--rvInset': 'auto', '--rvPanelDisp': 'grid', '--rvPanelsDisp': 'grid', '--rvCopyPos': 'relative', '--rvCopyL': 'auto', '--rvHeadB': 'auto', '--rvDescT': 'auto', '--rvCopyMax': '34rem', '--rvPhPos': 'relative', '--rvPhL': 'auto', '--rvPhT': 'auto', '--rvPhW': 'min(72vw,280px)', '--rvPhJust': 'center' } : {};
     ['--rvH','--rvSticky','--rvStH','--rvPad','--rvPanelPos','--rvInset','--rvPanelDisp','--rvPanelsDisp','--rvCopyPos','--rvCopyL','--rvHeadB','--rvDescT','--rvCopyMax','--rvPhPos','--rvPhL','--rvPhT','--rvPhW','--rvPhJust'].forEach(k => v[k] ? r.style.setProperty(k, v[k]) : r.style.removeProperty(k));
   }
-  pauseDemos() { const rv = this.refs.rv.current; if (rv) rv.querySelectorAll('video').forEach(v => v.pause()); }
+  pauseDemos() { this.activeDemo = -1; const rv = this.refs.rv.current; if (rv) rv.querySelectorAll('video').forEach(v => v.pause()); }
   playDemo(index) {
-    const rv = this.refs.rv.current; if (!rv) return;
+    const rv = this.refs.rv.current; if (!rv || this.activeDemo === index) return;
+    this.activeDemo = index;
     rv.querySelectorAll('[data-phone]').forEach((ph, i) => {
       const v = ph.querySelector('video'); if (!v) return;
       v.muted = true; v.loop = true;
@@ -395,7 +398,7 @@ class Component extends DCLogic {
     if (this.demoSTs) this.demoSTs.forEach(t => { try { t.kill(); } catch (e) {} });
     this.demoSTs = [];
     if (this.rvTl) { try { this.rvTl.scrollTrigger && this.rvTl.scrollTrigger.kill(); this.rvTl.kill(); } catch (e) {} this.rvTl = null; }
-    const panels = [1,2,3].map(k => rv.querySelector('[data-rv="' + k + '"]')), phones = [1,2,3].map(k => rv.querySelector('[data-phone="' + k + '"]')), heads = [1,2,3].map(k => rv.querySelector('[data-head="' + k + '"]')), descs = [1,2,3].map(k => rv.querySelector('[data-desc="' + k + '"]'));
+    const phones = [1,2,3].map(k => rv.querySelector('[data-phone="' + k + '"]')), heads = [1,2,3].map(k => rv.querySelector('[data-head="' + k + '"]')), descs = [1,2,3].map(k => rv.querySelector('[data-desc="' + k + '"]'));
     const all = [...phones, ...heads, ...descs].filter(Boolean);
     const flow = narrow || matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.rvFlow(flow);
@@ -403,7 +406,10 @@ class Component extends DCLogic {
     if (flow || phones.some(p => !p)) {
       phones.forEach((phone, i) => {
         if (!phone || !phone.querySelector('video')) return;
-        this.demoSTs.push(ST.create({ trigger: panels[i] || phone, start: i === 0 ? 'top 110%' : 'top 88%', end: 'bottom 18%', onEnter: () => this.playDemo(i), onEnterBack: () => this.playDemo(i), onLeave: () => this.pauseDemos(), onLeaveBack: () => this.pauseDemos() }));
+        // Use the phone's visibility rather than the panel's heading, and don't
+        // let an outgoing trigger pause a newly visible demo.
+        const pause = () => { if (this.activeDemo === i) this.pauseDemos(); };
+        this.demoSTs.push(ST.create({ trigger: phone, start: 'top 85%', end: 'bottom 15%', onEnter: () => this.playDemo(i), onEnterBack: () => this.playDemo(i), onLeave: pause, onLeaveBack: pause }));
       });
       return;
     }
@@ -412,21 +418,30 @@ class Component extends DCLogic {
     const focus = { xPercent: -50, yPercent: -50, x: Math.min(W * .135, 280), y: 0, scale: fs, rotate: 0, opacity: 1 };
     gsap.set(phones, { ...focus, opacity: 0 }); gsap.set(phones[0], focus);
     gsap.set([...heads, ...descs], { opacity: 0 }); gsap.set([heads[0], descs[0]], { opacity: 1 });
-    this.demoSTs.push(ST.create({ trigger: rv, start: 'top 95%', end: 'top top', onEnter: () => this.playDemo(0), onEnterBack: () => this.playDemo(0), onLeaveBack: () => this.pauseDemos() }));
-    const tl = gsap.timeline({ scrollTrigger: { trigger: rv, start: 'top top', end: 'bottom bottom', scrub: .5, onEnter: () => this.playDemo(0), onEnterBack: self => this.playDemo(self.progress < .52 ? 0 : 1), onUpdate: self => this.playDemo(self.progress < .34 ? 0 : self.progress < .68 ? 1 : 2), onLeave: () => this.pauseDemos(), onLeaveBack: () => this.pauseDemos() } });
-    const T = [0, .36, .70], d = .06;
-    [0,1,2].forEach(i => {
-      const t = T[i];
-      if (i) tl.fromTo(phones[i], { ...focus, y: 60, opacity: 0, scale: fs * .92 }, { ...focus, duration: d, ease: 'power2.out', immediateRender: false }, t);
-      if (i) tl.fromTo([heads[i], descs[i]], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: d, stagger: .015, immediateRender: false }, t + .02);
-      if (i < 2) { tl.to(phones[i], { opacity: 0, y: -60, scale: fs * .94, duration: d, ease: 'power2.in' }, T[i + 1] - .01); tl.to([heads[i], descs[i]], { opacity: 0, y: -20, duration: .04 }, T[i + 1] - .01); }
+    // Give each phone a reading/viewing interval, with a gradual handoff
+    // spanning roughly half a viewport of scroll rather than a quick swap.
+    const transitions = [.27, .61], duration = .105, overlapDelay = .025;
+    const demoIndex = p => p < transitions[0] + .065 ? 0 : p < transitions[1] + .065 ? 1 : 2;
+    const syncDemo = self => this.playDemo(demoIndex(self.animation.progress()));
+    const tl = gsap.timeline({ scrollTrigger: { trigger: rv, start: 'top top', end: 'bottom bottom', scrub: .8, onEnter: syncDemo, onEnterBack: syncDemo, onLeave: () => this.pauseDemos(), onLeaveBack: () => this.pauseDemos() } });
+    transitions.forEach((t, i) => {
+      const ease = 'sine.inOut';
+      tl.to(phones[i], { opacity: 0, y: -30, scale: fs * .975, duration, ease }, t)
+        .to([heads[i], descs[i]], { opacity: 0, y: -14, duration, ease }, t)
+        .fromTo(phones[i + 1], { ...focus, y: 30, opacity: 0, scale: fs * .975 }, { ...focus, duration, ease, immediateRender: false }, t + overlapDelay)
+        .fromTo([heads[i + 1], descs[i + 1]], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration, ease, immediateRender: false }, t + overlapDelay);
     });
     tl.to({}, { duration: .02 }, .98);
+    // Start and stop demo playback with the screen we are actually rendering,
+    // including fast scrolls and reverse scrolling.
+    tl.eventCallback('onUpdate', () => {
+      if (tl.scrollTrigger.isActive) this.playDemo(demoIndex(tl.progress()));
+    });
     this.rvTl = tl;
   }
   onScroll(p) {
     const cl = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
-    this.pEmit = cl((p - .28) / .13); this.pEmitP = p;
+    this.pEmit = cl((p - .28) / .13);
     this.pNum = cl((p - .44) / .17);
     const v = Math.round(8000 - 7992 * Math.pow(this.pNum, .6));
     if (v !== this.state.num) this.setState({ num: v });
@@ -478,11 +493,11 @@ class Component extends DCLogic {
       const m = masks[gi], spot = m[Math.floor(Math.random() * m.length)];
       pts.push({ g: gi, sx: Math.random(), sy: Math.random(), fx: Math.random(), fy: Math.random(), j: spot[0] + Math.random() * .01, k: spot[1] + Math.random() * .008, d: .6 + Math.random() * .4 });
     }
-    let last = -2, lastW = 0;
+    let last = -2, lastW = 0, lastH = 0;
     const draw = () => {
-      const cl3 = (v) => v < 0 ? 0 : v > 1 ? 1 : v; const w = c.clientWidth, h = c.clientHeight, e1 = this.pEmit || 0, e2 = this.pNum || 0, key = e1 * 3 + e2 + (this.pEmitP || 0) * 7;
-      if (w && h && (Math.abs(key - last) > .0008 || w !== lastW)) {
-        last = key; lastW = w;
+      const cl3 = (v) => v < 0 ? 0 : v > 1 ? 1 : v; const w = c.clientWidth, h = c.clientHeight, e1 = this.pEmit || 0, e2 = this.pNum || 0, key = e1 * 3 + e2;
+      if (w && h && (Math.abs(key - last) > .0008 || w !== lastW || h !== lastH)) {
+        last = key; lastW = w; lastH = h;
         if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
         ctx.clearRect(0, 0, w, h);
         if (e1 > 0) {
