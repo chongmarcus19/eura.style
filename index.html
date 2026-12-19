@@ -43,7 +43,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
 .crt-pointer-noise{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.52) 0 1px,rgba(0,0,0,.62) 1px 3px),repeating-linear-gradient(90deg,transparent 0 4px,color-mix(in srgb,var(--ph,#44DD66) 48%,transparent) 4px 5px),linear-gradient(90deg,transparent 0 44%,color-mix(in srgb,var(--ph,#44DD66) 34%,transparent) 48% 52%,transparent 56%);-webkit-mask-image:radial-gradient(circle 112px at var(--crt-x,50%) var(--crt-y,50%),#000 0%,rgba(0,0,0,.92) 42%,transparent 100%);mask-image:radial-gradient(circle 112px at var(--crt-x,50%) var(--crt-y,50%),#000 0%,rgba(0,0,0,.92) 42%,transparent 100%);mix-blend-mode:screen;animation:staticshift .08s steps(2) infinite}
 .crt-pointer-dot{position:absolute;left:var(--crt-x,50%);top:var(--crt-y,50%);width:9px;height:9px;border:1px solid color-mix(in srgb,var(--ph,#44DD66) 90%,white);border-radius:1px;background:color-mix(in srgb,var(--ph,#44DD66) 82%,transparent);box-shadow:0 0 8px var(--ph,#44DD66),0 0 20px color-mix(in srgb,var(--ph,#44DD66) 72%,transparent);transform:translate(-50%,-50%)}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.crt-pointer-field{display:block}}
+.rv-phone-shell{display:none;position:absolute;left:50%;top:50%;width:var(--rvPhW,clamp(180px,20vw,290px));border-radius:34px;background:#171612;box-shadow:0 34px 80px rgba(23,22,18,.3);pointer-events:none}
 @media(min-width:1000px){
+  .rv-pinned .rv-phone-shell{display:block}
+  .rv-pinned [data-phone]{box-shadow:none!important}
   .hero-sequence{--hero-copy-bottom:clamp(72px,9svh,104px)}
   .access-inner{width:min(100%,1800px);margin-inline:auto;grid-template-columns:minmax(0,1fr) minmax(300px,560px)!important}
 }
@@ -144,6 +147,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
 <!-- INSIDE EURA. the app, one screen at a time. -->
 <section ref="{{ rvRef }}" data-screen-label="Inside Eura" style="position:relative;z-index:1;height:var(--rvH,460svh)">
   <div style="position:var(--rvSticky,sticky);top:0;height:var(--rvStH,100svh);overflow:hidden;padding:var(--rvPad,0);background:rgba(243,239,230,.18)">
+    <div class="rv-phone-shell" aria-hidden="true"></div>
     <div class="rv-panel-stack" style="display:var(--rvPanelsDisp,contents);gap:clamp(48px,10vh,96px)">
       <div data-rv="1" style="position:var(--rvPanelPos,absolute);inset:var(--rvInset,0);display:var(--rvPanelDisp,block);gap:18px">
         <div data-head="1" style="position:var(--rvCopyPos,absolute);left:var(--rvCopyL,calc(50% - min(41vw,520px)));bottom:var(--rvHeadB,calc(50% + 10px));max-width:var(--rvCopyMax,min(40vw,520px));display:grid;gap:14px;pointer-events:none">
@@ -378,6 +382,7 @@ class Component extends DCLogic {
   }
   rvFlow(flow) {
     const r = this.refs.root.current; if (!r) return;
+    r.classList.toggle('rv-pinned', !flow);
     const v = flow ? { '--rvH': 'auto', '--rvSticky': 'relative', '--rvStH': 'auto', '--rvPad': 'clamp(48px,7vh,72px) clamp(18px,5vw,32px) clamp(40px,6vh,64px)', '--rvPanelPos': 'relative', '--rvInset': 'auto', '--rvPanelDisp': 'grid', '--rvPanelsDisp': 'grid', '--rvCopyPos': 'relative', '--rvCopyL': 'auto', '--rvHeadB': 'auto', '--rvDescT': 'auto', '--rvCopyMax': '34rem', '--rvPhPos': 'relative', '--rvPhL': 'auto', '--rvPhT': 'auto', '--rvPhW': 'min(72vw,280px)', '--rvPhJust': 'center' } : {};
     ['--rvH','--rvSticky','--rvStH','--rvPad','--rvPanelPos','--rvInset','--rvPanelDisp','--rvPanelsDisp','--rvCopyPos','--rvCopyL','--rvHeadB','--rvDescT','--rvCopyMax','--rvPhPos','--rvPhL','--rvPhT','--rvPhW','--rvPhJust'].forEach(k => v[k] ? r.style.setProperty(k, v[k]) : r.style.removeProperty(k));
   }
@@ -416,20 +421,23 @@ class Component extends DCLogic {
     const W = innerWidth, Hh = innerHeight, ph = phones[0].offsetHeight || 600;
     const fs = Math.min(1.1, (Hh * .84) / ph);
     const focus = { xPercent: -50, yPercent: -50, x: Math.min(W * .135, 280), y: 0, scale: fs, rotate: 0, opacity: 1 };
+    // Keep the handset (and its shadow) in place as the screens fade through black.
+    gsap.set(rv.querySelector('.rv-phone-shell'), { ...focus, height: ph });
     gsap.set(phones, { ...focus, opacity: 0 }); gsap.set(phones[0], focus);
     gsap.set([...heads, ...descs], { opacity: 0 }); gsap.set([heads[0], descs[0]], { opacity: 1 });
     // Give each phone a reading/viewing interval, with a gradual handoff
     // spanning roughly half a viewport of scroll rather than a quick swap.
-    const transitions = [.27, .61], duration = .105, overlapDelay = .025;
+    const transitions = [.27, .61], duration = .065;
     const demoIndex = p => p < transitions[0] + .065 ? 0 : p < transitions[1] + .065 ? 1 : 2;
     const syncDemo = self => this.playDemo(demoIndex(self.animation.progress()));
     const tl = gsap.timeline({ scrollTrigger: { trigger: rv, start: 'top top', end: 'bottom bottom', scrub: .8, onEnter: syncDemo, onEnterBack: syncDemo, onLeave: () => this.pauseDemos(), onLeaveBack: () => this.pauseDemos() } });
     transitions.forEach((t, i) => {
       const ease = 'sine.inOut';
-      tl.to(phones[i], { opacity: 0, y: -30, scale: fs * .975, duration, ease }, t)
-        .to([heads[i], descs[i]], { opacity: 0, y: -14, duration, ease }, t)
-        .fromTo(phones[i + 1], { ...focus, y: 30, opacity: 0, scale: fs * .975 }, { ...focus, duration, ease, immediateRender: false }, t + overlapDelay)
-        .fromTo([heads[i + 1], descs[i + 1]], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration, ease, immediateRender: false }, t + overlapDelay);
+      // Fade through the handset rather than overlapping two phone screens or headlines.
+      tl.to(phones[i], { opacity: 0, duration, ease }, t)
+        .to([heads[i], descs[i]], { opacity: 0, y: -10, duration, ease }, t)
+        .fromTo(phones[i + 1], { ...focus, opacity: 0 }, { ...focus, duration, ease, immediateRender: false }, t + duration)
+        .fromTo([heads[i + 1], descs[i + 1]], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration, ease, immediateRender: false }, t + duration);
     });
     tl.to({}, { duration: .02 }, .98);
     // Start and stop demo playback with the screen we are actually rendering,
