@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eura | What to Wear What to Buy</title>
-<meta name="description" content="Eura is a voice stylist with real fashion judgment. Get an opinion on what you are wearing, eight considered picks, and advice that remembers your taste.">
+<meta name="description" content="Eura is an AI stylist built on real fashion knowledge. Get considered outfit advice, eight personal picks, and guidance that evolves with your style.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Eura | What to Wear What to Buy">
-<meta property="og:description" content="Eura is a voice stylist with real fashion judgment. Get an opinion on what you are wearing, eight considered picks, and advice that remembers your taste.">
+<meta property="og:description" content="Eura is an AI stylist built on real fashion knowledge. Get considered outfit advice, eight personal picks, and guidance that evolves with your style.">
 <meta property="og:url" content="https://eura.style/">
 <meta property="og:image" content="https://eura.style/eura-og-preview.png">
 <meta property="og:image:type" content="image/png">
@@ -43,6 +43,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
 .crt-pointer-noise{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.52) 0 1px,rgba(0,0,0,.62) 1px 3px),repeating-linear-gradient(90deg,transparent 0 4px,color-mix(in srgb,var(--ph,#44DD66) 48%,transparent) 4px 5px),linear-gradient(90deg,transparent 0 44%,color-mix(in srgb,var(--ph,#44DD66) 34%,transparent) 48% 52%,transparent 56%);-webkit-mask-image:radial-gradient(circle 112px at var(--crt-x,50%) var(--crt-y,50%),#000 0%,rgba(0,0,0,.92) 42%,transparent 100%);mask-image:radial-gradient(circle 112px at var(--crt-x,50%) var(--crt-y,50%),#000 0%,rgba(0,0,0,.92) 42%,transparent 100%);mix-blend-mode:screen;animation:staticshift .08s steps(2) infinite}
 .crt-pointer-dot{position:absolute;left:var(--crt-x,50%);top:var(--crt-y,50%);width:9px;height:9px;border:1px solid color-mix(in srgb,var(--ph,#44DD66) 90%,white);border-radius:1px;background:color-mix(in srgb,var(--ph,#44DD66) 82%,transparent);box-shadow:0 0 8px var(--ph,#44DD66),0 0 20px color-mix(in srgb,var(--ph,#44DD66) 72%,transparent);transform:translate(-50%,-50%)}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.crt-pointer-field{display:block}}
+.expertise-section{position:relative;z-index:1;padding:clamp(44px,7vw,104px) clamp(20px,6vw,88px);background:#F3EFE6}
+.expertise-inner{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:clamp(32px,7vw,112px);max-width:1280px;margin:0 auto;padding:clamp(32px,5vw,64px) 0;border-top:1px solid rgba(23,22,18,.25);border-bottom:1px solid rgba(23,22,18,.25)}
+.expertise-inner h2{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(32px,4.2vw,68px);letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+.expertise-inner h2 span{display:block;color:#1E563C}
+.expertise-inner p{max-width:46ch;font-size:clamp(15px,1.3vw,19px);line-height:1.6;color:rgba(23,22,18,.82);text-wrap:pretty}
+@media(max-width:760px){.expertise-inner{grid-template-columns:minmax(0,1fr);gap:22px;text-align:center;justify-items:center}.expertise-inner h2{max-width:18ch}.expertise-inner p{max-width:38ch}}
 @media(min-width:1000px){
   .hero-sequence{--hero-copy-bottom:clamp(72px,9svh,104px)}
   .access-inner{width:min(100%,1800px);margin-inline:auto;grid-template-columns:minmax(0,1fr) minmax(300px,560px)!important}
@@ -127,7 +133,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
       <!-- 1 · the moment. text up top, the set below. -->
       <div data-copy="1" style="position:absolute;bottom:var(--hero-copy-bottom,clamp(20px,4vh,44px));left:clamp(16px,4vw,40px);right:clamp(16px,4vw,40px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(8px,1.6vh,18px)">
         <h1 style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(30px,min(5.4vw,7.2svh),84px);line-height:.95;max-width:16ch;text-wrap:balance">Something's off <span style="color:#1E563C">Eura tells you why</span></h1>
-        <p style="font-size:clamp(13px,min(1.05vw,2.2svh),16px);line-height:1.5;max-width:56ch;text-wrap:pretty;color:rgba(23,22,18,.82)">An AI stylist that tells you what's working, what isn't, and what to change</p>
+        <p style="font-size:clamp(13px,min(1.05vw,2.2svh),16px);line-height:1.5;max-width:56ch;text-wrap:pretty;color:rgba(23,22,18,.82)">An AI stylist with real fashion knowledge that gets to know you and tells you what to change</p>
         <a class="ui-label" href="#access" onClick="{{ goAccess }}" style="pointer-events:auto;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;background:#171612;color:#F3EFE6;padding:0 30px;min-height:50px;display:inline-flex;align-items:center;white-space:nowrap;margin-top:clamp(2px,.8vh,8px)" style-hover="background:#1E563C;color:#F3EFE6">Join the waitlist</a>
       </div>
       <!-- 3 -->
@@ -139,6 +145,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- REAL FASHION KNOWLEDGE. -->
+<section class="expertise-section" aria-labelledby="expertise-title">
+  <div class="expertise-inner">
+    <h2 id="expertise-title">Real fashion knowledge. <span>Not generic advice.</span></h2>
+    <p>Eura draws on hundreds of carefully curated styling principles from fashion stylists, writers, and trusted publications. From fit and proportion to color and cultural context, there's a reason behind her advice.</p>
   </div>
 </section>
 
@@ -155,17 +169,17 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D09A
       </div>
       <div data-rv="2" style="position:var(--rvPanelPos,absolute);inset:var(--rvInset,0);display:var(--rvPanelDisp,block);gap:18px">
         <div data-head="2" style="position:var(--rvCopyPos,absolute);left:var(--rvCopyL,calc(50% - min(41vw,520px)));bottom:var(--rvHeadB,calc(50% + 10px));max-width:var(--rvCopyMax,min(40vw,520px));display:grid;gap:14px;pointer-events:none">
-          <h3 style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(30px,min(4.4vw,7.5svh),76px);line-height:.95;text-wrap:pretty">Ask while you're getting dressed</h3>
+          <h3 style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(30px,min(4.4vw,7.5svh),76px);line-height:.95;text-wrap:pretty">A stylist who gets to know you</h3>
         </div>
         <div data-phone="2" style="position:var(--rvPhPos,absolute);left:var(--rvPhL,50%);top:var(--rvPhT,50%);width:var(--rvPhW,clamp(180px,20vw,290px));background:#171612;border-radius:34px;padding:8px;box-shadow:0 34px 80px rgba(23,22,18,.3);will-change:transform;pointer-events:none;justify-self:var(--rvPhJust,start)"><div style="position:relative;width:100%;aspect-ratio:9/19.5;border-radius:26px;overflow:hidden;background:#1C1A16;transform:translateZ(0)"><video src="./eura-voice-demo.mp4" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" autoPlay="{{ true }}" preload="auto" aria-label="Talking to Eura" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block"></video></div></div>
-        <p data-desc="2" style="position:var(--rvCopyPos,absolute);left:var(--rvCopyL,calc(50% - min(41vw,520px)));top:var(--rvDescT,calc(50% + 10px));max-width:var(--rvCopyMax,min(40vw,520px));font-size:clamp(13px,1.05vw,16px);line-height:1.6;color:rgba(23,22,18,.82);text-wrap:pretty;pointer-events:none">Tell her where you're going and what you have on, and she makes the call: keep it, swap it, or try this instead</p>
+        <p data-desc="2" style="position:var(--rvCopyPos,absolute);left:var(--rvCopyL,calc(50% - min(41vw,520px)));top:var(--rvDescT,calc(50% + 10px));max-width:var(--rvCopyMax,min(40vw,520px));font-size:clamp(13px,1.05vw,16px);line-height:1.6;color:rgba(23,22,18,.82);text-wrap:pretty;pointer-events:none">Ask her what to wear or show her your outfit. Over time, she understands your personal style and knows when to challenge it.</p>
       </div>
       <div data-rv="3" style="position:var(--rvPanelPos,absolute);inset:var(--rvInset,0);display:var(--rvPanelDisp,block);gap:18px">
         <div data-head="3" style="position:var(--rvCopyPos,absolute);left:var(--rvCopyL,calc(50% - min(41vw,520px)));bottom:var(--rvHeadB,calc(50% + 10px));max-width:var(--rvCopyMax,min(40vw,520px));display:grid;gap:14px;pointer-events:none">
           <h3 style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(30px,min(4.4vw,7.5svh),76px);line-height:.95;text-wrap:pretty">Eight picks, each for a reason</h3>
         </div>
         <div data-phone="3" style="position:var(--rvPhPos,absolute);left:var(--rvPhL,50%);top:var(--rvPhT,50%);width:var(--rvPhW,clamp(180px,20vw,290px));background:#171612;border-radius:34px;padding:8px;box-shadow:0 34px 80px rgba(23,22,18,.3);will-change:transform;pointer-events:none;justify-self:var(--rvPhJust,start)"><div style="position:relative;width:100%;aspect-ratio:9/19.5;border-radius:26px;overflow:hidden;background:#1C1A16;transform:translateZ(0)"><video src="./eura-mart-demo.mp4" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" autoPlay="{{ true }}" preload="auto" aria-label="Eura's Edit: eight picks in the Mart" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block"></video></div></div>
-        <p data-desc="3" style="position:var(--rvCopyPos,absolute);left:var(--rvCopyL,calc(50% - min(41vw,520px)));top:var(--rvDescT,calc(50% + 10px));max-width:var(--rvCopyMax,min(40vw,520px));font-size:clamp(13px,1.05vw,16px);line-height:1.6;color:rgba(23,22,18,.82);text-wrap:pretty;pointer-events:none">Tell her what you want, like more running shoes or nothing navy, and she builds your next eight around your taste</p>
+        <p data-desc="3" style="position:var(--rvCopyPos,absolute);left:var(--rvCopyL,calc(50% - min(41vw,520px)));top:var(--rvDescT,calc(50% + 10px));max-width:var(--rvCopyMax,min(40vw,520px));font-size:clamp(13px,1.05vw,16px);line-height:1.6;color:rgba(23,22,18,.82);text-wrap:pretty;pointer-events:none">Tell her what you want, like more running shoes or nothing navy, and she builds your next eight around your style</p>
       </div>
     </div>
   </div>
